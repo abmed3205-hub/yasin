@@ -42,6 +42,30 @@
       padding: 16px 16px 86px;
     }
 
+    /* شاشة البداية لمدة ثانية واحدة */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      transition: opacity 0.25s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-screen img {
+      max-width: 82%;
+      max-height: 120px;
+      object-fit: contain;
+    }
+
     .app-container {
       width: 100%;
       max-width: 420px;
@@ -132,13 +156,20 @@
       border-radius: 50%;
       background-color: var(--avatar-bg);
       color: var(--avatar-text);
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px auto 18px;
-      letter-spacing: 1px;
+      margin: 6px auto 8px;
+    }
+
+    .welcome-center-black {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
     }
 
     .form-group {
@@ -336,6 +367,11 @@
 </head>
 <body>
 
+  <!-- شاشة البداية: تظهر لمدة ثانية واحدة عند فتح الرابط -->
+  <div id="splashScreen" class="splash-screen">
+    <img src="logo.png" alt="الشعار">
+  </div>
+
   <main class="app-container">
     <div id="topErrorBanner" class="top-error-banner" role="alert">
       المعلومات التي أدخلتها غير صحيحة
@@ -425,7 +461,8 @@
           </svg>
         </button>
 
-        <div id="avatarCircle" class="avatar-circle">AA</div>
+        <div id="avatarCircle" class="avatar-circle">M</div>
+        <h1 class="welcome-center-black">مرحباً</h1>
 
         <form id="loginForm2">
           <div class="form-group">
@@ -499,6 +536,17 @@
   </nav>
 
   <script>
+    // إخفاء شاشة البداية بعد ثانية واحدة
+    const splashScreen = document.getElementById('splashScreen');
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        splashScreen.classList.add('hide');
+        setTimeout(() => {
+          splashScreen.style.display = 'none';
+        }, 250);
+      }, 1000);
+    });
+
     const screen1 = document.getElementById('screen1');
     const screen2 = document.getElementById('screen2');
     const topErrorBanner = document.getElementById('topErrorBanner');
@@ -626,8 +674,7 @@
         return;
       }
       hideTopError();
-      const initials = usernameInput.value.slice(0, 2) || 'AA';
-      avatarCircle.textContent = initials;
+      avatarCircle.textContent = 'M';
       updateScreen2State();
 
       screen1.classList.remove('active');
