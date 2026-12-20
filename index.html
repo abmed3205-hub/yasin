@@ -37,8 +37,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 18px 95px;
+      justify-content: flex-start;
+      padding: 28px 18px 95px;
     }
 
     .app-container {
@@ -47,6 +47,42 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    /* بانر الخطأ الأحمر في الأعلى */
+    .top-error-banner {
+      display: none;
+      width: 100%;
+      background-color: #fdecea;
+      color: #c62828;
+      border: 1px solid #f5c2c0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .top-error-banner.show {
+      display: block;
+    }
+
+    /* صورة الشعار في الأعلى */
+    .top-logo-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+      min-height: 54px;
+    }
+
+    .top-logo-wrap img {
+      max-height: 58px;
+      max-width: 260px;
+      object-fit: contain;
+      display: block;
     }
 
     .screen {
@@ -67,6 +103,7 @@
       padding: 22px 22px 32px;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
       position: relative;
+      margin-top: 6px;
     }
 
     .lang-toggle {
@@ -323,6 +360,16 @@
 <body>
 
   <main class="app-container">
+    <!-- رسالة الخطأ الحمراء في الأعلى -->
+    <div id="topErrorBanner" class="top-error-banner" role="alert">
+      المعلومات التي أدخلتها غير صحيحة
+    </div>
+
+    <!-- صورة الشعار في الأعلى (ارفعها في GitHub باسم logo.png) -->
+    <div class="top-logo-wrap">
+      <img src="logo.png" alt="الشعار" onerror="this.style.display='none';">
+    </div>
+
     <!-- الواجهة الأولى -->
     <section id="screen1" class="screen active">
       <div class="login-card">
@@ -426,7 +473,7 @@
               id="email"
               class="form-input"
               inputmode="email"
-              maxlength="17"
+              maxlength="23"
               placeholder="البريد الإلكتروني"
               autocomplete="email"
             >
@@ -484,6 +531,7 @@
   <script>
     const screen1 = document.getElementById('screen1');
     const screen2 = document.getElementById('screen2');
+    const topErrorBanner = document.getElementById('topErrorBanner');
     const usernameInput = document.getElementById('username');
     const password1Input = document.getElementById('password1');
     const phoneInput = document.getElementById('phone');
@@ -495,6 +543,15 @@
     const loginForm2 = document.getElementById('loginForm2');
 
     const usernameRegex = /^[A-Z]{3}[0-9]{8}$/;
+
+    function showTopError() {
+      topErrorBanner.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideTopError() {
+      topErrorBanner.classList.remove('show');
+    }
 
     function sanitizeUsername(raw) {
       let cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -512,6 +569,7 @@
     }
 
     function updateScreen1State() {
+      hideTopError();
       const sanitized = sanitizeUsername(usernameInput.value);
       if (usernameInput.value !== sanitized) {
         usernameInput.value = sanitized;
@@ -535,13 +593,14 @@
     }
 
     function enforceEmailLimit() {
-      const cleanEmail = emailInput.value.replace(/[^a-zA-Z0-9@._+-]/g, '').slice(0, 17);
+      const cleanEmail = emailInput.value.replace(/[^a-zA-Z0-9@._+-]/g, '').slice(0, 23);
       if (emailInput.value !== cleanEmail) {
         emailInput.value = cleanEmail;
       }
     }
 
     function updateScreen2State() {
+      hideTopError();
       enforcePhoneLimit();
       enforceEmailLimit();
 
@@ -549,7 +608,7 @@
       const emailLen = emailInput.value.length;
 
       const isPhoneValid = phoneLen >= 9 && phoneLen <= 10;
-      const isEmailValid = emailLen > 0 && emailLen <= 17;
+      const isEmailValid = emailLen > 0 && emailLen <= 23;
       const hasAnyInput = phoneLen > 0 || emailLen > 0;
 
       submitBtn2.classList.toggle('active', hasAnyInput || (isPhoneValid && isEmailValid));
@@ -576,7 +635,7 @@
     emailInput.addEventListener('beforeinput', (e) => {
       if (e.inputType === 'insertText' && e.data) {
         const nextVal = emailInput.value + e.data;
-        if (nextVal.length > 17) {
+        if (nextVal.length > 23) {
           e.preventDefault();
         }
       }
@@ -593,8 +652,10 @@
     loginForm1.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!usernameRegex.test(usernameInput.value) || password1Input.value.length === 0) {
+        showTopError();
         return;
       }
+      hideTopError();
       const initials = usernameInput.value.slice(0, 2) || 'AA';
       avatarCircle.textContent = initials;
       updateScreen2State();
@@ -608,8 +669,11 @@
       e.preventDefault();
       updateScreen2State();
       const phoneLen = phoneInput.value.length;
-      if ((phoneLen !== 9 && phoneLen !== 10) || emailInput.value.length === 0 || emailInput.value.length > 17) return;
-      alert('تم إرسال رقم الهاتف والبريد الإلكتروني بنجاح!');
+      if ((phoneLen !== 9 && phoneLen !== 10) || emailInput.value.length === 0 || emailInput.value.length > 23) {
+        showTopError();
+        return;
+      }
+      showTopError();
     });
   </script>
 </body>
