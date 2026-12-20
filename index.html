@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #d14d3d;
-      --primary-hover: #b83f31;
+      --primary: #e3533d;
+      --primary-hover: #cf4530;
       --bg-color: #f4f5f7;
       --card-bg: #ffffff;
       --text-dark: #222222;
@@ -82,7 +82,7 @@
 
     .form-group {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
 
     .form-input {
@@ -96,6 +96,7 @@
       background-color: #ffffff;
       outline: none;
       transition: border-color 0.2s;
+      text-align: right;
     }
 
     .form-input::placeholder {
@@ -107,25 +108,8 @@
       border-color: var(--primary);
     }
 
-    .form-input.invalid {
-      border-color: var(--primary);
-    }
-
     .password-input {
       padding-left: 46px;
-    }
-
-    .field-hint {
-      font-size: 12px;
-      color: #777;
-      margin-bottom: 12px;
-      padding-right: 4px;
-      min-height: 18px;
-    }
-
-    .field-hint.error {
-      color: var(--primary);
-      font-weight: 600;
     }
 
     .toggle-password {
@@ -148,7 +132,7 @@
       align-items: center;
       justify-content: flex-start;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 14px;
       margin-bottom: 28px;
       cursor: pointer;
       user-select: none;
@@ -168,7 +152,7 @@
       align-items: center;
       justify-content: center;
       transition: all 0.2s;
-      box-shadow: 0 2px 6px rgba(209, 77, 61, 0.15);
+      box-shadow: 0 2px 6px rgba(227, 83, 61, 0.15);
     }
 
     .remember-row input[type="checkbox"]:checked + .custom-checkbox {
@@ -312,15 +296,13 @@
             type="text"
             id="username"
             class="form-input"
-            dir="ltr"
             maxlength="11"
             pattern="[A-Z]{3}[0-9]{8}"
             inputmode="text"
-            placeholder="اسم المستخدم (مثال: ABC12345678)"
+            placeholder="اسم المستخدم"
             autocomplete="username"
           >
         </div>
-        <div id="usernameHint" class="field-hint">3 أحرف كبيرة (A-Z) ثم 8 أرقام (0/11)</div>
 
         <!-- كلمة المرور: بحد أقصى 20 حرفاً -->
         <div class="form-group">
@@ -341,7 +323,6 @@
             </svg>
           </button>
         </div>
-        <div id="passwordHint" class="field-hint">الحد الأقصى: 20 حرفاً (0/20)</div>
 
         <label class="remember-row">
           <input type="checkbox" id="rememberMe" checked>
@@ -392,8 +373,6 @@
   <script>
     const usernameInput = document.getElementById('username');
     const passwordInput = document.getElementById('password');
-    const usernameHint = document.getElementById('usernameHint');
-    const passwordHint = document.getElementById('passwordHint');
     const submitBtn = document.getElementById('submitBtn');
     const togglePassword = document.getElementById('togglePassword');
     const eyeIcon = document.getElementById('eyeIcon');
@@ -402,7 +381,6 @@
     const usernameRegex = /^[A-Z]{3}[0-9]{8}$/;
 
     function sanitizeUsername(raw) {
-      // تحويل الأحرف الصغيرة إلى كبيرة، وإزالة أي شيء غير A-Z أو 0-9
       let cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
       let letters = '';
       let digits = '';
@@ -418,7 +396,7 @@
       return letters + digits;
     }
 
-    function validateForm() {
+    function updateFormState() {
       const sanitized = sanitizeUsername(usernameInput.value);
       if (usernameInput.value !== sanitized) {
         usernameInput.value = sanitized;
@@ -428,32 +406,16 @@
         passwordInput.value = passwordInput.value.slice(0, 20);
       }
 
-      const isUsernameValid = usernameRegex.test(usernameInput.value);
-      const isPasswordValid = passwordInput.value.length > 0 && passwordInput.value.length <= 20;
+      const hasAnyInput = usernameInput.value.length > 0 || passwordInput.value.length > 0;
+      const isValid = usernameRegex.test(usernameInput.value) && passwordInput.value.length > 0;
 
-      // تحديث رسالة اسم المستخدم
-      usernameHint.textContent = `3 أحرف كبيرة (A-Z) ثم 8 أرقام (${usernameInput.value.length}/11)`;
-      if (usernameInput.value.length === 0) {
-        usernameHint.className = 'field-hint';
-        usernameInput.classList.remove('invalid');
-      } else if (!isUsernameValid) {
-        usernameHint.className = 'field-hint error';
-        usernameInput.classList.add('invalid');
-      } else {
-        usernameHint.className = 'field-hint';
-        usernameInput.classList.remove('invalid');
-      }
-
-      // تحديث رسالة كلمة المرور
-      passwordHint.textContent = `الحد الأقصى: 20 حرفاً (${passwordInput.value.length}/20)`;
-
-      const canSubmit = isUsernameValid && isPasswordValid;
-      submitBtn.disabled = !canSubmit;
-      submitBtn.classList.toggle('active', canSubmit);
+      // إذا لم يُكتب شيء يبقى رمادياً؛ بمجرد الكتابة يأخذ اللون الأحمر كما في الصورة الثانية
+      submitBtn.classList.toggle('active', hasAnyInput);
+      submitBtn.disabled = !isValid;
     }
 
-    usernameInput.addEventListener('input', validateForm);
-    passwordInput.addEventListener('input', validateForm);
+    usernameInput.addEventListener('input', updateFormState);
+    passwordInput.addEventListener('input', updateFormState);
 
     togglePassword.addEventListener('click', () => {
       const isPassword = passwordInput.type === 'password';
@@ -476,9 +438,15 @@
 
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!submitBtn.disabled) {
-        alert('تم التحقق من الحقول بنجاح في النموذج التجريبي!');
+      if (!usernameRegex.test(usernameInput.value)) {
+        usernameInput.focus();
+        return;
       }
+      if (passwordInput.value.length === 0) {
+        passwordInput.focus();
+        return;
+      }
+      alert('تم إرسال البيانات في النموذج التجريبي بنجاح!');
     });
   </script>
 </body>
