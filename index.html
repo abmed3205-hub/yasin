@@ -42,7 +42,7 @@
       padding: 16px 16px 86px;
     }
 
-    /* شاشة البداية لمدة ثانية واحدة */
+    /* شاشة البداية لمدة نصف ثانية */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -52,7 +52,7 @@
       justify-content: center;
       z-index: 9999;
       padding: 24px;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.15s ease;
     }
 
     .splash-screen.hide {
@@ -367,7 +367,7 @@
 </head>
 <body>
 
-  <!-- شاشة البداية: تظهر لمدة ثانية واحدة عند فتح الرابط -->
+  <!-- شاشة البداية: تظهر لمدة نصف ثانية عند فتح الرابط -->
   <div id="splashScreen" class="splash-screen">
     <img src="logo.png" alt="الشعار">
   </div>
@@ -536,15 +536,15 @@
   </nav>
 
   <script>
-    // إخفاء شاشة البداية بعد ثانية واحدة
+    // إخفاء شاشة البداية بعد نصف ثانية (500ms)
     const splashScreen = document.getElementById('splashScreen');
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         splashScreen.classList.add('hide');
         setTimeout(() => {
           splashScreen.style.display = 'none';
-        }, 250);
-      }, 1000);
+        }, 150);
+      }, 500);
     });
 
     const screen1 = document.getElementById('screen1');
