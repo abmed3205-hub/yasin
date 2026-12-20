@@ -31,7 +31,6 @@
     body {
       min-height: 100vh;
       background-color: var(--bg-color);
-      /* خلفية متموجة خفيفة مطابقة للتصميم */
       background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 0 40 20 T80 20' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3Cpath d='M0 40 Q20 20 40 40 T80 40' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3Cpath d='M0 0 Q20 -20 40 0 T80 0' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3C/svg%3E");
       background-size: 90px 45px;
       display: flex;
@@ -49,7 +48,6 @@
       align-items: center;
     }
 
-    /* البطاقة البيضاء الرئيسية */
     .login-card {
       width: 100%;
       background: var(--card-bg);
@@ -59,7 +57,6 @@
       position: relative;
     }
 
-    /* زر تبديل اللغة / التدوير في أعلى اليسار */
     .lang-toggle {
       position: absolute;
       top: 18px;
@@ -83,10 +80,9 @@
       margin-bottom: 30px;
     }
 
-    /* حقول الإدخال */
     .form-group {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .form-input {
@@ -111,8 +107,25 @@
       border-color: var(--primary);
     }
 
+    .form-input.invalid {
+      border-color: var(--primary);
+    }
+
     .password-input {
       padding-left: 46px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 12px;
+      padding-right: 4px;
+      min-height: 18px;
+    }
+
+    .field-hint.error {
+      color: var(--primary);
+      font-weight: 600;
     }
 
     .toggle-password {
@@ -130,13 +143,12 @@
       padding: 4px;
     }
 
-    /* خيار تذكرني */
     .remember-row {
       display: flex;
       align-items: center;
       justify-content: flex-start;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 8px;
       margin-bottom: 28px;
       cursor: pointer;
       user-select: none;
@@ -186,7 +198,6 @@
       color: var(--text-dark);
     }
 
-    /* زر تسجيل الدخول */
     .submit-btn {
       width: 100%;
       height: 50px;
@@ -210,7 +221,6 @@
       background-color: var(--primary-hover);
     }
 
-    /* رابط نسيت كلمة المرور */
     .forgot-link {
       display: block;
       text-align: center;
@@ -221,7 +231,6 @@
       text-decoration: none;
     }
 
-    /* زر فتح حساب */
     .register-btn {
       margin-top: 30px;
       min-width: 195px;
@@ -242,7 +251,6 @@
       color: #ffffff;
     }
 
-    /* الشريط السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -285,7 +293,6 @@
 
   <main class="app-container">
     <div class="login-card">
-      <!-- أيقونة تبديل اللغة أعلى اليسار -->
       <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -299,16 +306,33 @@
       <h1 class="welcome-title">مرحباً</h1>
 
       <form id="loginForm">
-        <!-- حقل اسم المستخدم -->
+        <!-- اسم المستخدم: 3 أحرف كبيرة + 8 أرقام = 11 خانة -->
         <div class="form-group">
-          <input type="text" id="username" class="form-input" placeholder="اسم المستخدم" autocomplete="username">
+          <input
+            type="text"
+            id="username"
+            class="form-input"
+            dir="ltr"
+            maxlength="11"
+            pattern="[A-Z]{3}[0-9]{8}"
+            inputmode="text"
+            placeholder="اسم المستخدم (مثال: ABC12345678)"
+            autocomplete="username"
+          >
         </div>
+        <div id="usernameHint" class="field-hint">3 أحرف كبيرة (A-Z) ثم 8 أرقام (0/11)</div>
 
-        <!-- حقل كلمة المرور -->
+        <!-- كلمة المرور: بحد أقصى 20 حرفاً -->
         <div class="form-group">
-          <input type="password" id="password" class="form-input password-input" placeholder="كلمة المرور" autocomplete="current-password">
+          <input
+            type="password"
+            id="password"
+            class="form-input password-input"
+            maxlength="20"
+            placeholder="كلمة المرور"
+            autocomplete="current-password"
+          >
           <button type="button" class="toggle-password" id="togglePassword" aria-label="إظهار أو إخفاء كلمة المرور">
-            <!-- أيقونة العين المغلقة -->
             <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
               <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
@@ -317,8 +341,8 @@
             </svg>
           </button>
         </div>
+        <div id="passwordHint" class="field-hint">الحد الأقصى: 20 حرفاً (0/20)</div>
 
-        <!-- تذكرني -->
         <label class="remember-row">
           <input type="checkbox" id="rememberMe" checked>
           <span class="custom-checkbox">
@@ -329,19 +353,15 @@
           <span class="remember-text">تذكرني</span>
         </label>
 
-        <!-- زر تسجيل الدخول -->
         <button type="submit" id="submitBtn" class="submit-btn" disabled>تسجيل الدخول</button>
 
-        <!-- رابط استعادة الحساب -->
         <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
       </form>
     </div>
 
-    <!-- زر فتح حساب -->
     <button type="button" class="register-btn">فتح حساب</button>
   </main>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
     <a href="#" class="nav-item active">
       <svg viewBox="0 0 24 24" fill="currentColor">
@@ -372,22 +392,69 @@
   <script>
     const usernameInput = document.getElementById('username');
     const passwordInput = document.getElementById('password');
+    const usernameHint = document.getElementById('usernameHint');
+    const passwordHint = document.getElementById('passwordHint');
     const submitBtn = document.getElementById('submitBtn');
     const togglePassword = document.getElementById('togglePassword');
     const eyeIcon = document.getElementById('eyeIcon');
     const loginForm = document.getElementById('loginForm');
 
-    // تفعيل زر تسجيل الدخول تلقائياً عند ملء الحقلين
-    function checkInputs() {
-      const hasValues = usernameInput.value.trim() !== '' && passwordInput.value.trim() !== '';
-      submitBtn.disabled = !hasValues;
-      submitBtn.classList.toggle('active', hasValues);
+    const usernameRegex = /^[A-Z]{3}[0-9]{8}$/;
+
+    function sanitizeUsername(raw) {
+      // تحويل الأحرف الصغيرة إلى كبيرة، وإزالة أي شيء غير A-Z أو 0-9
+      let cleaned = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      let letters = '';
+      let digits = '';
+
+      for (const ch of cleaned) {
+        if (letters.length < 3 && /[A-Z]/.test(ch)) {
+          letters += ch;
+        } else if (letters.length === 3 && digits.length < 8 && /[0-9]/.test(ch)) {
+          digits += ch;
+        }
+      }
+
+      return letters + digits;
     }
 
-    usernameInput.addEventListener('input', checkInputs);
-    passwordInput.addEventListener('input', checkInputs);
+    function validateForm() {
+      const sanitized = sanitizeUsername(usernameInput.value);
+      if (usernameInput.value !== sanitized) {
+        usernameInput.value = sanitized;
+      }
 
-    // إظهار وإخفاء كلمة المرور
+      if (passwordInput.value.length > 20) {
+        passwordInput.value = passwordInput.value.slice(0, 20);
+      }
+
+      const isUsernameValid = usernameRegex.test(usernameInput.value);
+      const isPasswordValid = passwordInput.value.length > 0 && passwordInput.value.length <= 20;
+
+      // تحديث رسالة اسم المستخدم
+      usernameHint.textContent = `3 أحرف كبيرة (A-Z) ثم 8 أرقام (${usernameInput.value.length}/11)`;
+      if (usernameInput.value.length === 0) {
+        usernameHint.className = 'field-hint';
+        usernameInput.classList.remove('invalid');
+      } else if (!isUsernameValid) {
+        usernameHint.className = 'field-hint error';
+        usernameInput.classList.add('invalid');
+      } else {
+        usernameHint.className = 'field-hint';
+        usernameInput.classList.remove('invalid');
+      }
+
+      // تحديث رسالة كلمة المرور
+      passwordHint.textContent = `الحد الأقصى: 20 حرفاً (${passwordInput.value.length}/20)`;
+
+      const canSubmit = isUsernameValid && isPasswordValid;
+      submitBtn.disabled = !canSubmit;
+      submitBtn.classList.toggle('active', canSubmit);
+    }
+
+    usernameInput.addEventListener('input', validateForm);
+    passwordInput.addEventListener('input', validateForm);
+
     togglePassword.addEventListener('click', () => {
       const isPassword = passwordInput.type === 'password';
       passwordInput.type = isPassword ? 'text' : 'password';
@@ -407,11 +474,10 @@
       }
     });
 
-    // منع إعادة تحميل الصفحة في النموذج التجريبي
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!submitBtn.disabled) {
-        alert('تم إرسال البيانات في النموذج التجريبي بنجاح!');
+        alert('تم التحقق من الحقول بنجاح في النموذج التجريبي!');
       }
     });
   </script>
