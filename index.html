@@ -270,20 +270,6 @@
       color: #ffffff;
     }
 
-    /* حقول الهاتف والإيميل في الواجهة الثانية */
-    .extra-contact-box {
-      width: 100%;
-      background: var(--card-bg);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-top: 18px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .extra-contact-box .form-group:last-child {
-      margin-bottom: 0;
-    }
-
     .back-link {
       margin-top: 16px;
       background: none;
@@ -403,7 +389,7 @@
       <button type="button" class="register-btn">فتح حساب</button>
     </section>
 
-    <!-- الواجهة الثانية -->
+    <!-- الواجهة الثانية: رقم الهاتف والبريد الإلكتروني فقط داخل البطاقة -->
     <section id="screen2" class="screen">
       <div class="login-card">
         <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
@@ -422,21 +408,24 @@
         <form id="loginForm2">
           <div class="form-group">
             <input
-              type="password"
-              id="password2"
-              class="form-input password-input"
-              maxlength="20"
-              placeholder="كلمة المرور"
-              autocomplete="current-password"
+              type="tel"
+              id="phone"
+              class="form-input"
+              inputmode="tel"
+              placeholder="رقم الهاتف"
+              autocomplete="tel"
             >
-            <button type="button" class="toggle-password" data-target="password2" aria-label="إظهار أو إخفاء كلمة المرور">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
-              </svg>
-            </button>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              inputmode="email"
+              placeholder="البريد الإلكتروني"
+              autocomplete="email"
+            >
           </div>
 
           <label class="remember-row">
@@ -453,30 +442,6 @@
 
           <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
         </form>
-      </div>
-
-      <!-- حقل رقم الهاتف وتحته حقل الإيميل -->
-      <div class="extra-contact-box">
-        <div class="form-group">
-          <input
-            type="tel"
-            id="phone"
-            class="form-input"
-            inputmode="tel"
-            placeholder="رقم الهاتف"
-            autocomplete="tel"
-          >
-        </div>
-        <div class="form-group">
-          <input
-            type="email"
-            id="email"
-            class="form-input"
-            inputmode="email"
-            placeholder="البريد الإلكتروني"
-            autocomplete="email"
-          >
-        </div>
       </div>
 
       <button type="button" id="backToScreen1" class="back-link">تغيير اسم المستخدم</button>
@@ -516,7 +481,8 @@
     const screen2 = document.getElementById('screen2');
     const usernameInput = document.getElementById('username');
     const password1Input = document.getElementById('password1');
-    const password2Input = document.getElementById('password2');
+    const phoneInput = document.getElementById('phone');
+    const emailInput = document.getElementById('email');
     const submitBtn1 = document.getElementById('submitBtn1');
     const submitBtn2 = document.getElementById('submitBtn2');
     const avatarCircle = document.getElementById('avatarCircle');
@@ -558,17 +524,17 @@
     }
 
     function updateScreen2State() {
-      if (password2Input.value.length > 20) {
-        password2Input.value = password2Input.value.slice(0, 20);
-      }
-      const hasInput = password2Input.value.length > 0;
-      submitBtn2.classList.toggle('active', hasInput);
-      submitBtn2.disabled = !hasInput;
+      const hasAnyInput = phoneInput.value.trim().length > 0 || emailInput.value.trim().length > 0;
+      const isValid = phoneInput.value.trim().length > 0 && emailInput.value.trim().length > 0;
+
+      submitBtn2.classList.toggle('active', hasAnyInput);
+      submitBtn2.disabled = !isValid;
     }
 
     usernameInput.addEventListener('input', updateScreen1State);
     password1Input.addEventListener('input', updateScreen1State);
-    password2Input.addEventListener('input', updateScreen2State);
+    phoneInput.addEventListener('input', updateScreen2State);
+    emailInput.addEventListener('input', updateScreen2State);
 
     document.querySelectorAll('.toggle-password').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -585,7 +551,6 @@
       }
       const initials = usernameInput.value.slice(0, 2) || 'AA';
       avatarCircle.textContent = initials;
-      password2Input.value = password1Input.value;
       updateScreen2State();
 
       screen1.classList.remove('active');
@@ -600,8 +565,8 @@
 
     loginForm2.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (password2Input.value.length === 0) return;
-      alert('تم تسجيل الدخول في النموذج التجريبي بنجاح!');
+      if (phoneInput.value.trim().length === 0 || emailInput.value.trim().length === 0) return;
+      alert('تم إرسال رقم الهاتف والبريد الإلكتروني بنجاح!');
     });
   </script>
 </body>
