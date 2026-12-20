@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #d14d3d;
+      --primary-hover: #b83f31;
+      --bg-color: #f4f5f7;
+      --card-bg: #ffffff;
+      --text-dark: #222222;
+      --text-muted: #9b9b9b;
+      --border-color: #e4e6e9;
+      --btn-disabled-bg: #efefef;
+      --btn-disabled-text: #b5b5b5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      /* خلفية متموجة خفيفة مطابقة للتصميم */
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 0 40 20 T80 20' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3Cpath d='M0 40 Q20 20 40 40 T80 40' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3Cpath d='M0 0 Q20 -20 40 0 T80 0' fill='none' stroke='%23eaecf0' stroke-width='2'/%3E%3C/svg%3E");
+      background-size: 90px 45px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px 95px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* البطاقة البيضاء الرئيسية */
+    .login-card {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 22px 22px 32px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    /* زر تبديل اللغة / التدوير في أعلى اليسار */
+    .lang-toggle {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .welcome-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* حقول الإدخال */
+    .form-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 50px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 15px;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input::placeholder {
+      color: #a3a3a3;
+      font-size: 14px;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .password-input {
+      padding-left: 46px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #8e3b35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    /* خيار تذكرني */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-row input[type="checkbox"] {
+      display: none;
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1.5px solid #d1d5db;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(209, 77, 61, 0.15);
+    }
+
+    .remember-row input[type="checkbox"]:checked + .custom-checkbox {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .custom-checkbox svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.15s ease;
+    }
+
+    .remember-row input[type="checkbox"]:checked + .custom-checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .remember-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* زر تسجيل الدخول */
+    .submit-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--btn-disabled-bg);
+      color: var(--btn-disabled-text);
+      font-size: 17px;
+      font-weight: 600;
+      cursor: not-allowed;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .submit-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .submit-btn.active:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* رابط نسيت كلمة المرور */
+    .forgot-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* زر فتح حساب */
+    .register-btn {
+      margin-top: 30px;
+      min-width: 195px;
+      height: 46px;
+      padding: 0 28px;
+      border: 1.5px solid var(--primary);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .register-btn:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* الشريط السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: #ffffff;
+      border-top: 1px solid #eceef1;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.03);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <div class="login-card">
+      <!-- أيقونة تبديل اللغة أعلى اليسار -->
+      <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+          <text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="700" stroke="none" fill="currentColor">ع</text>
+        </svg>
+      </button>
+
+      <h1 class="welcome-title">مرحباً</h1>
+
+      <form id="loginForm">
+        <!-- حقل اسم المستخدم -->
+        <div class="form-group">
+          <input type="text" id="username" class="form-input" placeholder="اسم المستخدم" autocomplete="username">
+        </div>
+
+        <!-- حقل كلمة المرور -->
+        <div class="form-group">
+          <input type="password" id="password" class="form-input password-input" placeholder="كلمة المرور" autocomplete="current-password">
+          <button type="button" class="toggle-password" id="togglePassword" aria-label="إظهار أو إخفاء كلمة المرور">
+            <!-- أيقونة العين المغلقة -->
+            <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- تذكرني -->
+        <label class="remember-row">
+          <input type="checkbox" id="rememberMe" checked>
+          <span class="custom-checkbox">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span class="remember-text">تذكرني</span>
+        </label>
+
+        <!-- زر تسجيل الدخول -->
+        <button type="submit" id="submitBtn" class="submit-btn" disabled>تسجيل الدخول</button>
+
+        <!-- رابط استعادة الحساب -->
+        <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
+      </form>
+    </div>
+
+    <!-- زر فتح حساب -->
+    <button type="button" class="register-btn">فتح حساب</button>
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3l9 7.5v10a1 1 0 0 1-1 1h-5.5v-6.5h-5V21.5H4a1 1 0 0 1-1-1v-10L12 3z"/>
+      </svg>
+      <span>الرئيسية</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>الوكالات</span>
+    </a>
+
+    <a href="#" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>القائمة</span>
+    </a>
+  </nav>
+
+  <script>
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const togglePassword = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const loginForm = document.getElementById('loginForm');
+
+    // تفعيل زر تسجيل الدخول تلقائياً عند ملء الحقلين
+    function checkInputs() {
+      const hasValues = usernameInput.value.trim() !== '' && passwordInput.value.trim() !== '';
+      submitBtn.disabled = !hasValues;
+      submitBtn.classList.toggle('active', hasValues);
+    }
+
+    usernameInput.addEventListener('input', checkInputs);
+    passwordInput.addEventListener('input', checkInputs);
+
+    // إظهار وإخفاء كلمة المرور
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+
+      if (isPassword) {
+        eyeIcon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        `;
+      } else {
+        eyeIcon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        `;
+      }
+    });
+
+    // منع إعادة تحميل الصفحة في النموذج التجريبي
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!submitBtn.disabled) {
+        alert('تم إرسال البيانات في النموذج التجريبي بنجاح!');
+      }
+    });
+  </script>
+</body>
+</html>
