@@ -277,7 +277,8 @@
       color: var(--primary);
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
+      cursor: default;
+      pointer-events: none;
       text-decoration: underline;
     }
 
@@ -389,7 +390,7 @@
       <button type="button" class="register-btn">فتح حساب</button>
     </section>
 
-    <!-- الواجهة الثانية: رقم الهاتف والبريد الإلكتروني فقط داخل البطاقة -->
+    <!-- الواجهة الثانية -->
     <section id="screen2" class="screen">
       <div class="login-card">
         <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
@@ -408,10 +409,12 @@
         <form id="loginForm2">
           <div class="form-group">
             <input
-              type="tel"
+              type="text"
               id="phone"
               class="form-input"
-              inputmode="tel"
+              inputmode="numeric"
+              pattern="[0-9]{9,10}"
+              maxlength="10"
               placeholder="رقم الهاتف"
               autocomplete="tel"
             >
@@ -419,10 +422,11 @@
 
           <div class="form-group">
             <input
-              type="email"
+              type="text"
               id="email"
               class="form-input"
               inputmode="email"
+              maxlength="17"
               placeholder="البريد الإلكتروني"
               autocomplete="email"
             >
@@ -444,7 +448,8 @@
         </form>
       </div>
 
-      <button type="button" id="backToScreen1" class="back-link">تغيير اسم المستخدم</button>
+      <!-- زر معطّل لا يعمل -->
+      <button type="button" id="backToScreen1" class="back-link" disabled aria-disabled="true">تغيير اسم المستخدم</button>
       <button type="button" class="register-btn">فتح حساب</button>
     </section>
   </main>
@@ -486,7 +491,6 @@
     const submitBtn1 = document.getElementById('submitBtn1');
     const submitBtn2 = document.getElementById('submitBtn2');
     const avatarCircle = document.getElementById('avatarCircle');
-    const backToScreen1 = document.getElementById('backToScreen1');
     const loginForm1 = document.getElementById('loginForm1');
     const loginForm2 = document.getElementById('loginForm2');
 
@@ -523,18 +527,60 @@
       submitBtn1.disabled = !isValid;
     }
 
-    function updateScreen2State() {
-      const hasAnyInput = phoneInput.value.trim().length > 0 || emailInput.value.trim().length > 0;
-      const isValid = phoneInput.value.trim().length > 0 && emailInput.value.trim().length > 0;
+    function enforcePhoneLimit() {
+      const cleanPhone = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      if (phoneInput.value !== cleanPhone) {
+        phoneInput.value = cleanPhone;
+      }
+    }
 
-      submitBtn2.classList.toggle('active', hasAnyInput);
-      submitBtn2.disabled = !isValid;
+    function enforceEmailLimit() {
+      const cleanEmail = emailInput.value.replace(/[^a-zA-Z0-9@._+-]/g, '').slice(0, 17);
+      if (emailInput.value !== cleanEmail) {
+        emailInput.value = cleanEmail;
+      }
+    }
+
+    function updateScreen2State() {
+      enforcePhoneLimit();
+      enforceEmailLimit();
+
+      const phoneLen = phoneInput.value.length;
+      const emailLen = emailInput.value.length;
+
+      const isPhoneValid = phoneLen >= 9 && phoneLen <= 10;
+      const isEmailValid = emailLen > 0 && emailLen <= 17;
+      const hasAnyInput = phoneLen > 0 || emailLen > 0;
+
+      submitBtn2.classList.toggle('active', hasAnyInput || (isPhoneValid && isEmailValid));
+      submitBtn2.disabled = !(isPhoneValid && isEmailValid);
     }
 
     usernameInput.addEventListener('input', updateScreen1State);
     password1Input.addEventListener('input', updateScreen1State);
-    phoneInput.addEventListener('input', updateScreen2State);
-    emailInput.addEventListener('input', updateScreen2State);
+
+    ['input', 'keyup', 'change', 'paste'].forEach((evt) => {
+      phoneInput.addEventListener(evt, () => setTimeout(updateScreen2State, 0));
+      emailInput.addEventListener(evt, () => setTimeout(updateScreen2State, 0));
+    });
+
+    phoneInput.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'insertText' && e.data) {
+        const nextVal = phoneInput.value + e.data;
+        if (/\D/.test(e.data) || nextVal.length > 10) {
+          e.preventDefault();
+        }
+      }
+    });
+
+    emailInput.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'insertText' && e.data) {
+        const nextVal = emailInput.value + e.data;
+        if (nextVal.length > 17) {
+          e.preventDefault();
+        }
+      }
+    });
 
     document.querySelectorAll('.toggle-password').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -558,14 +604,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    backToScreen1.addEventListener('click', () => {
-      screen2.classList.remove('active');
-      screen1.classList.add('active');
-    });
-
     loginForm2.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (phoneInput.value.trim().length === 0 || emailInput.value.trim().length === 0) return;
+      updateScreen2State();
+      const phoneLen = phoneInput.value.length;
+      if ((phoneLen !== 9 && phoneLen !== 10) || emailInput.value.length === 0 || emailInput.value.length > 17) return;
       alert('تم إرسال رقم الهاتف والبريد الإلكتروني بنجاح!');
     });
   </script>
