@@ -11,6 +11,7 @@
     :root {
       --primary: #e3533d;
       --primary-hover: #cf4530;
+      --avatar-bg: #a95b7a;
       --bg-color: #f4f5f7;
       --card-bg: #ffffff;
       --text-dark: #222222;
@@ -48,6 +49,17 @@
       align-items: center;
     }
 
+    .screen {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
     .login-card {
       width: 100%;
       background: var(--card-bg);
@@ -78,6 +90,29 @@
       color: var(--text-dark);
       margin-top: 14px;
       margin-bottom: 30px;
+    }
+
+    .avatar-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--avatar-bg);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 12px;
+      letter-spacing: 1px;
+    }
+
+    .welcome-center-red {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
     }
 
     .form-group {
@@ -235,6 +270,31 @@
       color: #ffffff;
     }
 
+    /* حقول الهاتف والإيميل في الواجهة الثانية */
+    .extra-contact-box {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .extra-contact-box .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .back-link {
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -276,71 +336,152 @@
 <body>
 
   <main class="app-container">
-    <div class="login-card">
-      <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-          <path d="M3 3v5h5"/>
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-          <path d="M16 16h5v5"/>
-          <text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="700" stroke="none" fill="currentColor">ع</text>
-        </svg>
-      </button>
+    <!-- الواجهة الأولى -->
+    <section id="screen1" class="screen active">
+      <div class="login-card">
+        <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+            <text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="700" stroke="none" fill="currentColor">ع</text>
+          </svg>
+        </button>
 
-      <h1 class="welcome-title">مرحباً</h1>
+        <h1 class="welcome-title">مرحباً</h1>
 
-      <form id="loginForm">
-        <!-- اسم المستخدم: 3 أحرف كبيرة + 8 أرقام = 11 خانة -->
+        <form id="loginForm1">
+          <div class="form-group">
+            <input
+              type="text"
+              id="username"
+              class="form-input"
+              maxlength="11"
+              pattern="[A-Z]{3}[0-9]{8}"
+              inputmode="text"
+              placeholder="اسم المستخدم"
+              autocomplete="username"
+            >
+          </div>
+
+          <div class="form-group">
+            <input
+              type="password"
+              id="password1"
+              class="form-input password-input"
+              maxlength="20"
+              placeholder="كلمة المرور"
+              autocomplete="current-password"
+            >
+            <button type="button" class="toggle-password" data-target="password1" aria-label="إظهار أو إخفاء كلمة المرور">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="rememberMe1" checked>
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="remember-text">تذكرني</span>
+          </label>
+
+          <button type="submit" id="submitBtn1" class="submit-btn" disabled>تسجيل الدخول</button>
+
+          <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
+        </form>
+      </div>
+
+      <button type="button" class="register-btn">فتح حساب</button>
+    </section>
+
+    <!-- الواجهة الثانية -->
+    <section id="screen2" class="screen">
+      <div class="login-card">
+        <button type="button" class="lang-toggle" title="تغيير اللغة" aria-label="تغيير اللغة">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+            <text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="700" stroke="none" fill="currentColor">ع</text>
+          </svg>
+        </button>
+
+        <div id="avatarCircle" class="avatar-circle">AA</div>
+        <h1 class="welcome-center-red">مرحباً</h1>
+
+        <form id="loginForm2">
+          <div class="form-group">
+            <input
+              type="password"
+              id="password2"
+              class="form-input password-input"
+              maxlength="20"
+              placeholder="كلمة المرور"
+              autocomplete="current-password"
+            >
+            <button type="button" class="toggle-password" data-target="password2" aria-label="إظهار أو إخفاء كلمة المرور">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="rememberMe2" checked>
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="remember-text">تذكرني</span>
+          </label>
+
+          <button type="submit" id="submitBtn2" class="submit-btn" disabled>تسجيل الدخول</button>
+
+          <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
+        </form>
+      </div>
+
+      <!-- حقل رقم الهاتف وتحته حقل الإيميل -->
+      <div class="extra-contact-box">
         <div class="form-group">
           <input
-            type="text"
-            id="username"
+            type="tel"
+            id="phone"
             class="form-input"
-            maxlength="11"
-            pattern="[A-Z]{3}[0-9]{8}"
-            inputmode="text"
-            placeholder="اسم المستخدم"
-            autocomplete="username"
+            inputmode="tel"
+            placeholder="رقم الهاتف"
+            autocomplete="tel"
           >
         </div>
-
-        <!-- كلمة المرور: بحد أقصى 20 حرفاً -->
         <div class="form-group">
           <input
-            type="password"
-            id="password"
-            class="form-input password-input"
-            maxlength="20"
-            placeholder="كلمة المرور"
-            autocomplete="current-password"
+            type="email"
+            id="email"
+            class="form-input"
+            inputmode="email"
+            placeholder="البريد الإلكتروني"
+            autocomplete="email"
           >
-          <button type="button" class="toggle-password" id="togglePassword" aria-label="إظهار أو إخفاء كلمة المرور">
-            <svg id="eyeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-              <line x1="1" y1="1" x2="23" y2="23"/>
-            </svg>
-          </button>
         </div>
+      </div>
 
-        <label class="remember-row">
-          <input type="checkbox" id="rememberMe" checked>
-          <span class="custom-checkbox">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="remember-text">تذكرني</span>
-        </label>
-
-        <button type="submit" id="submitBtn" class="submit-btn" disabled>تسجيل الدخول</button>
-
-        <a href="#" class="forgot-link">نسيت اسم المستخدم أو كلمة المرور.</a>
-      </form>
-    </div>
-
-    <button type="button" class="register-btn">فتح حساب</button>
+      <button type="button" id="backToScreen1" class="back-link">تغيير اسم المستخدم</button>
+      <button type="button" class="register-btn">فتح حساب</button>
+    </section>
   </main>
 
   <nav class="bottom-nav">
@@ -371,12 +512,17 @@
   </nav>
 
   <script>
+    const screen1 = document.getElementById('screen1');
+    const screen2 = document.getElementById('screen2');
     const usernameInput = document.getElementById('username');
-    const passwordInput = document.getElementById('password');
-    const submitBtn = document.getElementById('submitBtn');
-    const togglePassword = document.getElementById('togglePassword');
-    const eyeIcon = document.getElementById('eyeIcon');
-    const loginForm = document.getElementById('loginForm');
+    const password1Input = document.getElementById('password1');
+    const password2Input = document.getElementById('password2');
+    const submitBtn1 = document.getElementById('submitBtn1');
+    const submitBtn2 = document.getElementById('submitBtn2');
+    const avatarCircle = document.getElementById('avatarCircle');
+    const backToScreen1 = document.getElementById('backToScreen1');
+    const loginForm1 = document.getElementById('loginForm1');
+    const loginForm2 = document.getElementById('loginForm2');
 
     const usernameRegex = /^[A-Z]{3}[0-9]{8}$/;
 
@@ -392,61 +538,70 @@
           digits += ch;
         }
       }
-
       return letters + digits;
     }
 
-    function updateFormState() {
+    function updateScreen1State() {
       const sanitized = sanitizeUsername(usernameInput.value);
       if (usernameInput.value !== sanitized) {
         usernameInput.value = sanitized;
       }
-
-      if (passwordInput.value.length > 20) {
-        passwordInput.value = passwordInput.value.slice(0, 20);
+      if (password1Input.value.length > 20) {
+        password1Input.value = password1Input.value.slice(0, 20);
       }
 
-      const hasAnyInput = usernameInput.value.length > 0 || passwordInput.value.length > 0;
-      const isValid = usernameRegex.test(usernameInput.value) && passwordInput.value.length > 0;
+      const hasAnyInput = usernameInput.value.length > 0 || password1Input.value.length > 0;
+      const isValid = usernameRegex.test(usernameInput.value) && password1Input.value.length > 0;
 
-      // إذا لم يُكتب شيء يبقى رمادياً؛ بمجرد الكتابة يأخذ اللون الأحمر كما في الصورة الثانية
-      submitBtn.classList.toggle('active', hasAnyInput);
-      submitBtn.disabled = !isValid;
+      submitBtn1.classList.toggle('active', hasAnyInput);
+      submitBtn1.disabled = !isValid;
     }
 
-    usernameInput.addEventListener('input', updateFormState);
-    passwordInput.addEventListener('input', updateFormState);
-
-    togglePassword.addEventListener('click', () => {
-      const isPassword = passwordInput.type === 'password';
-      passwordInput.type = isPassword ? 'text' : 'password';
-
-      if (isPassword) {
-        eyeIcon.innerHTML = `
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
-        `;
-      } else {
-        eyeIcon.innerHTML = `
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-        `;
+    function updateScreen2State() {
+      if (password2Input.value.length > 20) {
+        password2Input.value = password2Input.value.slice(0, 20);
       }
+      const hasInput = password2Input.value.length > 0;
+      submitBtn2.classList.toggle('active', hasInput);
+      submitBtn2.disabled = !hasInput;
+    }
+
+    usernameInput.addEventListener('input', updateScreen1State);
+    password1Input.addEventListener('input', updateScreen1State);
+    password2Input.addEventListener('input', updateScreen2State);
+
+    document.querySelectorAll('.toggle-password').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const isPassword = target.type === 'password';
+        target.type = isPassword ? 'text' : 'password';
+      });
     });
 
-    loginForm.addEventListener('submit', (e) => {
+    loginForm1.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!usernameRegex.test(usernameInput.value)) {
-        usernameInput.focus();
+      if (!usernameRegex.test(usernameInput.value) || password1Input.value.length === 0) {
         return;
       }
-      if (passwordInput.value.length === 0) {
-        passwordInput.focus();
-        return;
-      }
-      alert('تم إرسال البيانات في النموذج التجريبي بنجاح!');
+      const initials = usernameInput.value.slice(0, 2) || 'AA';
+      avatarCircle.textContent = initials;
+      password2Input.value = password1Input.value;
+      updateScreen2State();
+
+      screen1.classList.remove('active');
+      screen2.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backToScreen1.addEventListener('click', () => {
+      screen2.classList.remove('active');
+      screen1.classList.add('active');
+    });
+
+    loginForm2.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (password2Input.value.length === 0) return;
+      alert('تم تسجيل الدخول في النموذج التجريبي بنجاح!');
     });
   </script>
 </body>
